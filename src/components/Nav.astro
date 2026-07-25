@@ -1,0 +1,49 @@
+---
+import { Moon, Sun, Menu } from 'lucide-astro';
+---
+
+<header class="bg-[var(--paper)]/95 sticky top-0 z-10 border-b border-[var(--line)] backdrop-blur">
+  <div class="shell flex min-h-16 items-center justify-between gap-4">
+    <a href="/" class="display text-xl no-underline"
+      >YM<span class="text-[var(--accent)]">/</span></a
+    ><nav aria-label="Main navigation" class="hidden items-center gap-5 text-sm md:flex">
+      <a href="/#work">Work</a><a href="/#experience">Experience</a><a href="/#research">Research</a
+      ><a href="/#about">About</a><a href="/resume.pdf">Resume</a><a href="/#contact">Contact</a>
+    </nav><div class="flex items-center gap-2">
+      <button
+        id="theme-toggle"
+        aria-label="Toggle color theme"
+        class="border border-[var(--line)] p-2"
+        ><Sun class="dark-icon h-4 w-4" /><Moon class="light-icon h-4 w-4" /></button
+      ><button
+        id="menu-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        class="border border-[var(--line)] p-2 md:hidden"><Menu class="h-4 w-4" /></button
+      >
+    </div>
+  </div><nav
+    id="mobile-menu"
+    aria-label="Mobile navigation"
+    class="shell hidden border-t border-[var(--line)] py-4 md:hidden"
+  >
+    <div class="grid gap-3 text-sm">
+      <a href="/#work">Work</a><a href="/#experience">Experience</a><a href="/#research">Research</a
+      ><a href="/#about">About</a><a href="/resume.pdf">Resume</a><a href="/#contact">Contact</a>
+    </div>
+  </nav>
+</header><script>
+  const theme = document.querySelector('#theme-toggle');
+  theme?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('theme', next);
+  });
+  const button = document.querySelector('#menu-toggle'),
+    menu = document.querySelector('#mobile-menu');
+  button?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  });
+</script>

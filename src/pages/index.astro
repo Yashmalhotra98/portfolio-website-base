@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects, experience, site } from '../data/portfolio';
+---
+
+<Base
+  ><Nav /><main id="main">
+    <section class="shell grid min-h-[68vh] content-center gap-8 py-20 md:grid-cols-[1.35fr_.65fr]">
+      <div class="reveal">
+        <p class="eyebrow">AI systems · backend · research software</p><h1
+          class="display mt-4 max-w-4xl text-5xl leading-[.92] sm:text-7xl"
+        >
+          Yash<br />Malhotra
+        </h1><p class="mt-6 text-xl font-semibold">AI Systems &amp; Backend Engineer</p><p
+          class="mt-4 max-w-2xl text-lg text-[var(--muted)]"
+        >
+          Building reliable AI systems—from backend architecture to multi-GPU spectral computing.
+        </p><p class="mt-4 max-w-2xl text-[var(--muted)]">
+          MS in Computer Science from Case Western Reserve University with a 4.0 GPA. Working across
+          AI infrastructure, backend architecture, GPU-accelerated computing, and research software.
+        </p><div class="mt-8 flex flex-wrap gap-3">
+          <a class="button" href="#work">View Selected Work</a><a
+            class="button button--quiet"
+            href="/resume.pdf">Download Resume</a
+          >
+        </div>
+      </div><aside class="reveal border-l border-[var(--line)] pl-5">
+        <p class="eyebrow">Evidence index</p><ul class="mt-5 space-y-4 text-sm">
+          <li>MS Computer Science, CWRU</li><li>4.0/4.0 graduate GPA</li><li>
+            Python and PyTorch
+          </li><li>Backend Architecture</li><li>CUDA and Multi-GPU Computing</li>
+        </ul><div class="mt-10 text-6xl text-[var(--accent)]">∿</div>
+      </aside>
+    </section>
+    <section id="work" class="section">
+      <div class="shell">
+        <p class="eyebrow">01 / Selected work</p><h2 class="display mt-3 text-4xl">
+          Systems work with constraints visible.
+        </h2><div class="mt-8">{projects.map((project) => <ProjectCard {project} />)}</div>
+      </div>
+    </section>
+    <section id="focus" class="section">
+      <div class="shell grid gap-8 md:grid-cols-[.7fr_1.3fr]">
+        <div>
+          <p class="eyebrow">02 / Technical focus</p><h2 class="display mt-3 text-4xl">
+            The interfaces between math and systems.
+          </h2>
+        </div><div class="grid gap-px bg-[var(--line)] sm:grid-cols-2">
+          <div class="bg-[var(--paper)] p-5">
+            <h3 class="font-bold">AI &amp; ML systems</h3><p
+              class="mt-2 text-sm text-[var(--muted)]"
+            >
+              PyTorch, RAG, Graph RAG, LangGraph, LLM APIs, vector retrieval, structured workflows.
+            </p>
+          </div><div class="bg-[var(--paper)] p-5">
+            <h3 class="font-bold">Backend engineering</h3><p
+              class="mt-2 text-sm text-[var(--muted)]"
+            >
+              Python, Go, FastAPI, Django, REST APIs, SQLAlchemy, PostgreSQL, Cassandra.
+            </p>
+          </div><div class="bg-[var(--paper)] p-5">
+            <h3 class="font-bold">GPU &amp; HPC</h3><p class="mt-2 text-sm text-[var(--muted)]">
+              CUDA, cuFFT, cuFFTXt, MPI, NVSHMEM, distributed FFTs, SLURM.
+            </p>
+          </div><div class="bg-[var(--paper)] p-5">
+            <h3 class="font-bold">Infrastructure</h3><p class="mt-2 text-sm text-[var(--muted)]">
+              AWS, Docker, GitHub Actions, CI/CD, Linux, Git, ETL pipelines.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="experience" class="section">
+      <div class="shell">
+        <p class="eyebrow">03 / Experience</p><h2 class="display mt-3 text-4xl">
+          Building and teaching reliable systems.
+        </h2><ol class="mt-8">
+          {
+            experience.map((item) => (
+              <li class="grid gap-3 border-t border-[var(--line)] py-6 md:grid-cols-[.35fr_1fr]">
+                <>
+                  <p class="eyebrow">{item.dates}</p>
+                  <div>
+                    <>
+                      <h3 class="font-bold">{item.role}</h3>
+                      <p class="text-sm text-[var(--muted)]">{item.org}</p>
+                      <p class="mt-3">{item.text}</p>
+                      <p class="mt-3 text-sm text-[var(--accent)]">{item.tech}</p>
+                    </>
+                  </div>
+                </>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+    <section id="research" class="section">
+      <div class="shell grid gap-6 md:grid-cols-2">
+        <div>
+          <p class="eyebrow">04 / Research and writing</p><h2 class="display mt-3 text-4xl">
+            Research in progress.
+          </h2>
+        </div><p class="text-[var(--muted)]">
+          Technical notes will appear here when public artifacts are ready. The current portfolio
+          focuses on evidence-backed project summaries rather than unpublished drafts.
+        </p>
+      </div>
+    </section>
+    <section id="about" class="section">
+      <div class="shell grid gap-6 md:grid-cols-[.65fr_1.35fr]">
+        <div>
+          <p class="eyebrow">05 / About</p><h2 class="display mt-3 text-4xl">
+            Engineering where correctness matters.
+          </h2>
+        </div><div>
+          <p class="text-lg">
+            Yash Malhotra is an AI systems and backend engineer with an MS in Computer Science from
+            Case Western Reserve University and a 4.0/4.0 graduate GPA.
+          </p><p class="mt-4 text-[var(--muted)]">
+            His work spans backend architecture, GPU-accelerated computing, distributed spectral
+            operators, reliable AI workflows, and research-oriented software systems. He is
+            especially interested in problems where mathematical correctness, system reliability,
+            architecture, and implementation efficiency matter simultaneously.
+          </p><div class="mt-7 border-t border-[var(--line)] pt-4 text-sm">
+            <strong>Education</strong><p class="mt-2">
+              M.S. Computer Science, Thesis Track — Case Western Reserve University, May 2026 ·
+              4.00/4.00
+            </p><p>
+              B.E. Electronics and Communication Engineering — Birla Institute of Technology, Mesra,
+              May 2021
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="section">
+      <div class="shell">
+        <p class="eyebrow">06 / Contact</p><h2 class="display mt-3 max-w-3xl text-4xl">
+          Interested in AI systems, backend, ML infrastructure, or GPU/HPC engineering? Let’s talk.
+        </h2><a class="button mt-7" href={`mailto:${site.email}`}
+          >Email Yash <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </section>
+  </main><footer class="border-t border-[var(--line)] py-6">
+    <div class="shell flex justify-between text-sm text-[var(--muted)]">
+      <span>© {new Date().getFullYear()} Yash Malhotra</span><a href="/resume.pdf">Resume (PDF)</a>
+    </div>
+  </footer></Base
+>

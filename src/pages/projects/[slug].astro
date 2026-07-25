@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import { projects } from '../../data/portfolio';
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+
+<Base title={`${project.title} — Yash Malhotra`} description={project.summary}
+  ><Nav /><main id="main">
+    <article class="shell py-16">
+      <a class="eyebrow" href="/#work">← Selected work</a><div class="mt-7 max-w-4xl">
+        <div class="flex flex-wrap gap-2">
+          <span class="label">{project.category}</span><span class="label">{project.status}</span>
+        </div><h1 class="display mt-5 text-4xl leading-[.95] sm:text-6xl">{project.title}</h1><p
+          class="mt-6 max-w-3xl text-xl text-[var(--muted)]"
+        >
+          {project.summary}
+        </p>
+      </div><div
+        class="mt-12 grid gap-10 border-y border-[var(--line)] py-8 md:grid-cols-[.7fr_1.3fr]"
+      >
+        <aside>
+          <p class="eyebrow">Technologies</p><div class="mt-4 flex flex-wrap gap-2">
+            {project.technologies.map((tech) => <span class="label">{tech}</span>)}
+          </div><p class="mt-8 text-sm text-[var(--muted)]">
+            Private research code — technical summary available.
+          </p>
+        </aside><div class="grid gap-8">
+          {
+            project.sections.map((section) => (
+              <section>
+                <>
+                  <h2 class="display text-2xl">{section.heading}</h2>
+                  <p class="mt-2 text-[var(--muted)]">{section.text}</p>
+                </>
+              </section>
+            ))
+          }
+        </div>
+      </div>{
+        project.evidence && (
+          <section class="mt-12">
+            <>
+              <p class="eyebrow">Recorded experimental evidence</p>
+              <div class="mt-5 grid gap-px bg-[var(--line)] md:grid-cols-3">
+                {project.evidence.map((item) => (
+                  <article class="bg-[var(--paper)] p-5">
+                    <h2 class="font-bold">{item.label}</h2>
+                    <p class="mt-3 text-xl text-[var(--accent)]">{item.value}</p>
+                    <p class="mt-3 text-sm text-[var(--muted)]">{item.context}</p>
+                    <p class="mt-3 text-xs">Verification: {item.verification}</p>
+                  </article>
+                ))}
+              </div>
+            </>
+          </section>
+        )
+      }
+    </article>
+  </main></Base
+>

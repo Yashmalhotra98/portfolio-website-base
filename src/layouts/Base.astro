@@ -1,0 +1,28 @@
+---
+import '../styles/global.css';
+import { site } from '../data/portfolio';
+const {
+  title = `${site.name} — ${site.title}`,
+  description = 'AI systems, backend architecture, GPU-accelerated computing, and research software.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head
+    ><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>
+      {title}
+    </title><meta name="description" content={description} /><meta
+      name="robots"
+      content="index, follow"
+    /><link rel="icon" href="/favicon.svg" /><meta property="og:title" content={title} /><meta
+      property="og:description"
+      content={description}
+    /><meta property="og:type" content="website" /><meta
+      property="og:image"
+      content="/social-card.png"
+    /><meta name="twitter:card" content="summary_large_image" /><script is:inline>
+      document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+    </script></head
+  ><body><a class="skip" href="#main">Skip to content</a><slot /></body>
+</html>
